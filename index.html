@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nina's Mishti Corner · Homemade Sandesh</title>
+  <meta name="description" content="Handcrafted sandesh, cottage cheesecakes and platters by Nina's Mishti Corner. See today's menu and order online." />
+  <meta name="theme-color" content="#7a1f2b" />
+  <meta property="og:title" content="Nina's Mishti Corner" />
+  <meta property="og:description" content="Handcrafted sandesh. See today's menu and order online." />
+  <meta property="og:image" content="images/platter.jpg" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Nina's Mishti Corner, home">Nina's Mishti Corner</a>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.1a2 2 0 0 1-2 1.9H9.2a2 2 0 0 1-2-1.9L6 7Z" /><path d="M9 7V6a3 3 0 0 1 6 0v1" /></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Homemade · Small batches · Made to order</p>
+        <h1>Handcrafted sandesh,<br /><em>made fresh for you</em></h1>
+        <p class="lede">Classic Kolkata flavours and creative new ones: pinwheel, rose almond, nolen gur, cottage cheesecakes and more.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">See today's menu</a>
+          <a class="btn btn-ghost" id="heroWhatsApp" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+        <ul class="info-chips" id="infoChips"></ul>
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menuTitle">
+      <div class="menu-toolbar">
+        <div class="wrap">
+          <div class="toolbar-row">
+            <h2 id="menuTitle">Menu</h2>
+            <label class="toggle">
+              <input type="checkbox" id="inStockOnly" />
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>Available only</span>
+            </label>
+          </div>
+          <nav class="chips" id="categoryChips" aria-label="Menu categories"></nav>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <p class="stock-note" id="stockNote" hidden></p>
+        <div id="menuSections"></div>
+      </div>
+    </section>
+
+    <section class="how wrap" aria-labelledby="howTitle">
+      <h2 id="howTitle">How ordering works</h2>
+      <ol class="steps">
+        <li><strong>Pick your sweets.</strong> Add items to your cart. The minimum order is <span data-min-pieces>6</span> pieces.</li>
+        <li><strong>Choose a date.</strong> Tell us when you'd like it and whether it's delivery or pickup.</li>
+        <li><strong>Confirm on WhatsApp.</strong> We'll confirm your order, delivery charge and payment (cash or GPay).</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="brand brand-footer">Nina's Mishti Corner</p>
+        <p class="muted" id="footerOwner"></p>
+      </div>
+      <ul class="contact-links">
+        <li><a id="footerWhatsApp" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z" /><path d="M9 9.5c.3 1.6 1.9 3.9 4.5 4.8l1-.9 1.6.8c0 .9-.9 1.6-1.9 1.4-3-.6-5.6-3.4-6-6-.2-1 .5-1.9 1.4-1.9l.7 1.6-1 .9Z" /></svg>
+          <span id="footerWhatsAppText"></span></a></li>
+        <li><a id="footerInstagram" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1" /></svg>
+          <span id="footerInstagramText"></span></a></li>
+      </ul>
+      <p class="muted small">Payment: cash or GPay on <span data-gpay></span> · Delivery charges extra</p>
+      <p class="small"><a class="muted" href="admin.html">Owner login</a></p>
+    </div>
+  </footer>
+
+  <!-- Floating cart bar (shown when the cart has items) -->
+  <button class="cart-bar" id="cartBar" type="button" hidden>
+    <span id="cartBarCount"></span>
+    <span class="cart-bar-cta">View cart <strong id="cartBarTotal"></strong></span>
+  </button>
+
+  <!-- Cart / checkout drawer -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <aside class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="cartTitle">Your order</h2>
+      <button class="icon-btn" type="button" data-close-sheet aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <div class="sheet-body" id="cartView">
+      <div id="cartEmpty" class="empty">
+        <p>Your cart is empty.</p>
+        <button class="btn btn-ghost" type="button" data-close-sheet>Browse the menu</button>
+      </div>
+      <ul class="cart-lines" id="cartLines"></ul>
+      <div class="cart-summary" id="cartSummary">
+        <p class="min-warning" id="minWarning" hidden></p>
+        <div class="row total"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+        <p class="muted small">Delivery charges extra, confirmed on WhatsApp.</p>
+      </div>
+
+      <form class="checkout" id="checkoutForm" novalidate>
+        <h3>Your details</h3>
+        <div class="field">
+          <label for="custName">Name</label>
+          <input id="custName" name="name" autocomplete="name" required maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="custPhone">Phone (WhatsApp)</label>
+          <input id="custPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile number" maxlength="20" />
+        </div>
+
+        <fieldset class="field segmented">
+          <legend>Delivery or pickup?</legend>
+          <label><input type="radio" name="fulfilment" value="delivery" checked /> <span>Delivery</span></label>
+          <label><input type="radio" name="fulfilment" value="pickup" /> <span>Pickup</span></label>
+        </fieldset>
+
+        <div class="field" id="addressField">
+          <label for="custAddress">Delivery address</label>
+          <textarea id="custAddress" name="address" rows="2" autocomplete="street-address" maxlength="400"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="orderDate">Date</label>
+            <input id="orderDate" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="orderTime">Time</label>
+            <select id="orderTime" name="time">
+              <option value="Any time">Any time</option>
+              <option value="Morning (10am–1pm)">Morning</option>
+              <option value="Afternoon (1pm–5pm)">Afternoon</option>
+              <option value="Evening (5pm–8pm)">Evening</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="field segmented">
+          <legend>Payment</legend>
+          <label><input type="radio" name="payment" value="GPay" checked /> <span>GPay</span></label>
+          <label><input type="radio" name="payment" value="Cash" /> <span>Cash</span></label>
+        </fieldset>
+        <p class="muted small" id="gpayHint">GPay to <strong data-gpay></strong> once your order is confirmed.</p>
+
+        <div class="field">
+          <label for="orderNotes">Notes <span class="muted">(optional)</span></label>
+          <textarea id="orderNotes" name="notes" rows="2" maxlength="500" placeholder="Shot flavours, occasion, allergies…"></textarea>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="placeOrderBtn" type="submit">Place order</button>
+        <p class="muted small center" id="placeOrderHint"></p>
+      </form>
+    </div>
+
+    <div class="sheet-body" id="doneView" hidden>
+      <div class="done">
+        <div class="done-badge" aria-hidden="true">✓</div>
+        <h3 id="doneTitle">Order received!</h3>
+        <p id="doneText"></p>
+        <a class="btn btn-whatsapp btn-block" id="doneWhatsApp" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+        <button class="btn btn-ghost btn-block" type="button" id="doneClose">Back to menu</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Platter variety picker -->
+  <div class="modal" id="platterModal" role="dialog" aria-modal="true" aria-labelledby="platterTitle" hidden>
+    <div class="modal-card">
+      <div class="sheet-head">
+        <h2 id="platterTitle">Choose 5 varieties</h2>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <p class="muted small" id="platterHint">Your platter has 10 pieces: 2 of each variety you pick.</p>
+      <ul class="platter-options" id="platterOptions"></ul>
+      <div class="modal-foot">
+        <span id="platterCount">0 of 5 selected</span>
+        <button class="btn btn-primary" type="button" id="platterAdd" disabled>Add platter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

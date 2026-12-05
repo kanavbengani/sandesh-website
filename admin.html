@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Shop Admin · Nina's Mishti Corner</title>
+  <meta name="theme-color" content="#7a1f2b" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Nina's Mishti Corner</a>
+      <button class="btn btn-ghost btn-sm" id="signOut" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="wrap admin-main">
+    <!-- Shown when Supabase isn't configured yet -->
+    <section class="panel" id="setupView" hidden>
+      <h1>Admin isn't set up yet</h1>
+      <p>The admin page needs a free Supabase backend to save stock and orders. Until then, the site works without it: customers see the default menu and orders arrive on WhatsApp.</p>
+      <p>To turn it on, follow the steps in <code>README.md</code>, then fill in <code>supabaseUrl</code> and <code>supabaseAnonKey</code> in <code>js/config.js</code>.</p>
+      <a class="btn btn-primary" href="index.html">Back to the shop</a>
+    </section>
+
+    <!-- Login -->
+    <section class="panel narrow" id="loginView" hidden>
+      <h1>Owner login</h1>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
+        </div>
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Sign in</button>
+      </form>
+    </section>
+
+    <section class="panel narrow" id="notAdminView" hidden>
+      <h1>No access</h1>
+      <p>You're signed in, but this account isn't on the admin list. Add its email to the <code>admins</code> table in Supabase.</p>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashView" hidden>
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab" id="tabOrders" aria-selected="true" aria-controls="ordersPanel">Orders <span class="pill" id="newCount" hidden></span></button>
+        <button role="tab" class="tab" id="tabStock" aria-selected="false" aria-controls="stockPanel">Stock &amp; prices</button>
+      </div>
+
+      <div id="ordersPanel" role="tabpanel" aria-labelledby="tabOrders">
+        <div class="panel-tools">
+          <div class="chips" id="orderFilters">
+            <button class="chip" type="button" data-status="active" aria-pressed="true">Open</button>
+            <button class="chip" type="button" data-status="new" aria-pressed="false">New</button>
+            <button class="chip" type="button" data-status="delivered" aria-pressed="false">Delivered</button>
+            <button class="chip" type="button" data-status="cancelled" aria-pressed="false">Cancelled</button>
+            <button class="chip" type="button" data-status="all" aria-pressed="false">All</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="refreshOrders">Refresh</button>
+        </div>
+        <div id="ordersList" class="orders"></div>
+      </div>
+
+      <div id="stockPanel" role="tabpanel" aria-labelledby="tabStock" hidden>
+        <p class="muted small help">Changes save automatically. Leave <strong>Stock</strong> blank for made-to-order items with no limit; enter a number to show "Only N left" and stop orders when it hits 0.</p>
+        <div id="stockList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

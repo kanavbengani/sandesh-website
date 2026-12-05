@@ -1,0 +1,61 @@
+.admin .site-footer { display: none; }
+.admin-main { padding-top: 20px; padding-bottom: 60px; }
+.btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px; }
+.panel.narrow { max-width: 420px; margin: 24px auto; }
+.panel h1 { font-family: var(--font-serif); font-size: 24px; margin: 0 0 12px; }
+.panel p { color: var(--muted); }
+code { background: rgba(122,31,43,.08); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+
+.tabs { display: flex; gap: 4px; padding: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; margin-bottom: 14px; }
+.tab { flex: 1; min-height: 42px; border: 0; border-radius: 999px; background: transparent; font-weight: 600; cursor: pointer; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.tab[aria-selected="true"] { background: var(--maroon); color: #fff; }
+.pill { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--saffron); color: #fff; font-size: 12px; display: inline-grid; place-items: center; }
+
+.panel-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.panel-tools .chips { margin: 0; padding: 8px 0; }
+.help { margin: 0 0 12px; }
+
+/* Orders */
+.orders { display: grid; gap: 12px; }
+.order { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.order.is-new { border-left: 4px solid var(--saffron); }
+.order.is-cancelled { opacity: .6; }
+.order-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.order-id { font-weight: 700; font-size: 17px; }
+.order-time { font-size: 12.5px; color: var(--muted); }
+.order select { min-height: 36px; border-radius: 10px; border: 1px solid #dccbb0; padding: 0 8px; background: #fff; font-weight: 600; font-size: 14px; }
+.order-cust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; }
+.order-cust strong { font-size: 16px; }
+.order-cust a { font-size: 14px; font-weight: 600; text-decoration: none; }
+.order-meta { display: grid; gap: 2px; font-size: 14px; margin-bottom: 8px; }
+.order-meta .label { color: var(--muted); }
+.order-items { list-style: none; margin: 0; padding: 8px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); font-size: 14px; }
+.order-items li { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+.order-items .choices { display: block; color: var(--muted); font-size: 12.5px; }
+.order-total { display: flex; justify-content: space-between; padding-top: 8px; font-weight: 700; }
+.order-notes { margin: 8px 0 0; padding: 8px 10px; background: var(--saffron-soft); border-radius: 10px; font-size: 14px; white-space: pre-wrap; }
+
+/* Stock */
+.stock-group { margin-bottom: 18px; }
+.stock-group h2 { font-family: var(--font-serif); font-size: 19px; margin: 14px 0 8px; }
+.stock-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px;
+}
+.stock-row.off { background: #faf6ef; }
+.stock-row.off .stock-name { color: var(--muted); text-decoration: line-through; }
+.stock-name { font-weight: 600; }
+.stock-fields { grid-column: 1 / -1; display: flex; gap: 10px; align-items: end; }
+.mini { display: grid; gap: 3px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.mini input { width: 96px; min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1px solid #dccbb0; background: #fff; font-size: 16px; color: var(--ink); }
+.saved { font-size: 12px; color: var(--green); font-weight: 600; opacity: 0; transition: opacity .2s; }
+.saved.show { opacity: 1; }
+.saved.err { color: var(--red); }
+
+@media (min-width: 720px) {
+  .stock-row { grid-template-columns: 1fr auto auto; }
+  .stock-fields { grid-column: auto; }
+  .orders { grid-template-columns: repeat(2, 1fr); }
+}
