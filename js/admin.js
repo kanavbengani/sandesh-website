@@ -46,20 +46,49 @@
     startPolling();
   }
 
+  // "Sign in" or, the first time, "Create password" (sign up). Only emails in
+  // the admins table get access, so sign-ups by anyone else see "No access".
+  let signupMode = false;
+  function setLoginMode(signup) {
+    signupMode = signup;
+    $("#loginTitle").textContent = signup ? "Create your password" : "Owner login";
+    $("#loginBtn").textContent = signup ? "Create account" : "Sign in";
+    $("#loginPassword").autocomplete = signup ? "new-password" : "current-password";
+    $("#loginSwitch").textContent = signup ? "Already have a password? Sign in" : "First time here? Create your password";
+    $("#loginError").hidden = true;
+    $("#loginInfo").hidden = true;
+  }
+  $("#loginSwitch").addEventListener("click", () => setLoginMode(!signupMode));
+
   $("#loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const err = $("#loginError");
+    const info = $("#loginInfo");
     const btn = $("#loginBtn");
+    const email = $("#loginEmail").value.trim();
+    const password = $("#loginPassword").value;
     err.hidden = true;
+    info.hidden = true;
+    if (signupMode && password.length < 8) {
+      err.textContent = "Use at least 8 characters for your password.";
+      err.hidden = false;
+      return;
+    }
     btn.disabled = true;
-    btn.textContent = "Signing in…";
-    const { error } = await db.auth.signInWithPassword({
-      email: $("#loginEmail").value.trim(),
-      password: $("#loginPassword").value,
-    });
+    btn.textContent = signupMode ? "Creating…" : "Signing in…";
+    const { data, error } = signupMode
+      ? await db.auth.signUp({ email, password })
+      : await db.auth.signInWithPassword({ email, password });
     btn.disabled = false;
-    btn.textContent = "Sign in";
+    btn.textContent = signupMode ? "Create account" : "Sign in";
     if (error) { err.textContent = error.message; err.hidden = false; return; }
+    if (signupMode && !data.session) {
+      // Email confirmation is on: the account exists but must be confirmed.
+      setLoginMode(false);
+      info.textContent = "Account created. Confirm it from the email Supabase sent you, then sign in here.";
+      info.hidden = false;
+      return;
+    }
     route();
   });
 

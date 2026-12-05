@@ -32,7 +32,8 @@
 
     <!-- Login -->
     <section class="panel narrow" id="loginView" hidden>
-      <h1>Owner login</h1>
+      <h1 id="loginTitle">Owner login</h1>
+      <p class="login-info" id="loginInfo" role="status" hidden></p>
       <form id="loginForm" novalidate>
         <div class="field">
           <label for="loginEmail">Email</label>
@@ -44,6 +45,7 @@
         </div>
         <p class="form-error" id="loginError" role="alert" hidden></p>
         <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Sign in</button>
+        <p class="center"><button class="link-btn" type="button" id="loginSwitch">First time here? Create your password</button></p>
       </form>
     </section>
 
